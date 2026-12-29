@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141210">
+<title>Texas 27 · Bucketlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤠</text></svg>">
+</head><body>
+<header class="site-head wrap">
+  <p class="eyebrow">Roadtrip USA</p>
+  <h1>Texas 27</h1>
+  <p class="subtitle">15. Mai – 5. Juni 2027<span class="dot">·</span>4 Reisende</p>
+</header>
+<nav class="tabs" aria-label="Bereiche">
+  <div class="wrap">
+    <a class="tab" href="index.html">Route</a>
+    <a class="tab" href="bucketlist.html" aria-current="page">Bucketlist</a>
+    <a class="tab" href="karte.html">Karte</a>
+  </div>
+</nav>
+<main class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  <div id="content"><p class="status">Wird geladen …</p></div>
+</main>
+<dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+<script>
+(function () {
+  var API = "https://api.github.com/repos/yelggy/texas27/contents/bucket";
+  var content = document.getElementById("content");
+  var chips = document.getElementById("chips");
+  var dialog = document.getElementById("detail");
+  var entries = [];
+  var active = "Alle";
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function photosOf(e) {
+    var p = [];
+    if (Array.isArray(e.photos)) p = e.photos.slice();
+    if (e.photo) p.unshift(e.photo);
+    return p.filter(function (x) { return typeof x === "string" && x; });
+  }
+  function mapsOf(e) {
+    if (e.maps) return e.maps;
+    if (typeof e.lat === "number" && typeof e.lng === "number") {
+      return "https://www.google.com/maps/search/?api=1&query=" + e.lat + "," + e.lng;
+    }
+    if (e.name) return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.name);
+    return null;
+  }
+  function getJSON(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function decodeContent(item) {
+    var bin = atob(String(item.content || "").replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  }
+  function fromApi() {
+    return getJSON(API).then(function (list) {
+      if (!Array.isArray(list)) throw new Error("unexpected");
+      var files = list.filter(function (f) {
+        return f.type === "file" && /\.json$/i.test(f.name) && f.name !== "index.json";
+      });
+      return Promise.all(files.map(function (f) {
+        if (f.content && f.encoding === "base64") return Promise.resolve(decodeContent(f));
+        return getJSON(f.download_url);
+      }));
+    });
+  }
+  function fromIndex() {
+    return getJSON("bucket/index.json").then(function (idx) {
+      var files = Array.isArray(idx) ? idx : (idx.files || []);
+      return Promise.all(files.filter(function (n) { return n !== "index.json"; }).map(function (n) {
+        if (typeof n === "object" && n !== null) return n;
+        return getJSON("bucket/" + n);
+      }));
+    });
+  }
+  function flatten(items) {
+    var out = [];
+    items.forEach(function (it) {
+      if (Array.isArray(it)) out = out.concat(it);
+      else if (it && Array.isArray(it.entries)) out = out.concat(it.entries);
+      else if (it && it.name) out.push(it);
+    });
+    return out;
+  }
+
+  function renderChips() {
+    chips.innerHTML = "";
+    var cats = [];
+    entries.forEach(function (e) {
+      var c = e.category;
+      if (c && cats.indexOf(c) === -1) cats.push(c);
+    });
+    cats.sort(function (a, b) { return a.localeCompare(b, "de"); });
+    ["Alle"].concat(cats).forEach(function (c) {
+      var b = el("button", "chip", c);
+      b.type = "button";
+      b.setAttribute("aria-pressed", c === active ? "true" : "false");
+      b.addEventListener("click", function () { active = c; renderChips(); renderList(); });
+      chips.appendChild(b);
+    });
+    chips.hidden = entries.length === 0;
+  }
+
+  function renderList() {
+    content.innerHTML = "";
+    if (!entries.length) {
+      var empty = el("div", "empty");
+      empty.appendChild(el("p", "", "Noch keine Einträge."));
+      content.appendChild(empty);
+      return;
+    }
+    var shown = entries.filter(function (e) { return active === "Alle" || e.category === active; });
+    if (!shown.length) {
+      content.appendChild(el("p", "status", "Keine Einträge in dieser Kategorie."));
+      return;
+    }
+    var grid = el("div", "grid");
+    shown.forEach(function (e) {
+      var btn = el("button", "place");
+      btn.type = "button";
+      var pics = photosOf(e);
+      if (pics.length) {
+        var img = document.createElement("img");
+        img.src = pics[0];
+        img.alt = e.name;
+        img.loading = "lazy";
+        btn.appendChild(img);
+      }
+      var body = el("div", "body");
+      if (e.category) body.appendChild(el("span", "cat", e.category));
+      body.appendChild(el("h2", "", e.name));
+      if (e.note) body.appendChild(el("p", "note", e.note));
+      btn.appendChild(body);
+      btn.addEventListener("click", function () { openDetail(e); });
+      grid.appendChild(btn);
+    });
+    content.appendChild(grid);
+  }
+
+  function openDetail(e) {
+    dialog.innerHTML = "";
+    var card = el("div", "detail-card");
+    var close = el("button", "close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", "Schliessen");
+    close.addEventListener("click", function () { dialog.close(); });
+    card.appendChild(close);
+    var pics = photosOf(e);
+    if (pics.length) {
+      var hero = document.createElement("img");
+      hero.className = "hero";
+      hero.src = pics[0];
+      hero.alt = e.name;
+      card.appendChild(hero);
+    }
+    var body = el("div", "body");
+    if (e.category) body.appendChild(el("span", "cat", e.category));
+    var h = el("h2", "", e.name);
+    h.id = "detail-title";
+    body.appendChild(h);
+    if (e.note) body.appendChild(el("p", "note", e.note));
+    if (pics.length > 1) {
+      var more = el("div", "photos");
+      pics.slice(1).forEach(function (src) {
+        var im = document.createElement("img");
+        im.src = src;
+        im.alt = e.name;
+        im.loading = "lazy";
+        more.appendChild(im);
+      });
+      body.appendChild(more);
+    }
+    var maps = mapsOf(e);
+    if (maps) {
+      var actions = el("div", "actions");
+      var a = el("a", "btn", "In Google Maps öffnen");
+      a.href = maps;
+      a.target = "_blank";
+      a.rel = "noopener";
+      actions.appendChild(a);
+      body.appendChild(actions);
+    }
+    card.appendChild(body);
+    dialog.appendChild(card);
+    dialog.showModal();
+  }
+  dialog.addEventListener("click", function (ev) { if (ev.target === dialog) dialog.close(); });
+
+  fromApi()
+    .catch(function () { return fromIndex(); })
+    .then(function (items) {
+      entries = flatten(items);
+      renderChips();
+      renderList();
+    })
+    .catch(function () {
+      entries = [];
+      renderChips();
+      renderList();
+    });
+})();
+</script>
+</body>
+</html>

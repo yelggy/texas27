@@ -1,0 +1,68 @@
+{
+  "title": "Texas 27",
+  "stops": [
+    {
+      "id": "zrh-abflug",
+      "kind": "flight",
+      "date": "Sa 15. Mai 2027 · 13:00",
+      "title": "Zürich (ZRH)",
+      "text": "Abflug LX 64 (Swiss) nonstop nach Miami.",
+      "code": "ZRH",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Flughafen+Z%C3%BCrich+ZRH",
+      "lat": 47.4647,
+      "lng": 8.5492
+    },
+    {
+      "id": "mia-ankunft",
+      "kind": "flight",
+      "date": "Sa 15. Mai 2027 · 17:25",
+      "title": "Miami (MIA)",
+      "text": "Ankunft.",
+      "code": "MIA",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Miami+International+Airport+MIA",
+      "lat": 25.7959,
+      "lng": -80.287
+    },
+    {
+      "id": "roadtrip",
+      "kind": "car",
+      "date": "15. Mai – 4. Juni 2027",
+      "title": "Roadtrip Florida → Texas",
+      "text": "Mit dem Mietauto von Florida nach Texas.",
+      "meta": "Mietauto noch nicht gebucht."
+    },
+    {
+      "id": "aus-abflug",
+      "kind": "flight",
+      "date": "Fr 4. Juni 2027 · 16:05",
+      "title": "Austin (AUS)",
+      "text": "Abflug LH 469 (Lufthansa) nach Frankfurt.",
+      "code": "AUS",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Austin+Bergstrom+International+Airport+AUS",
+      "lat": 30.1945,
+      "lng": -97.6699
+    },
+    {
+      "id": "fra-umstieg",
+      "kind": "flight",
+      "date": "Sa 5. Juni 2027",
+      "title": "Frankfurt (FRA)",
+      "text": "Ankunft 08:55, Abflug 11:30 LH 1188 nach Zürich.",
+      "code": "FRA",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Flughafen+Frankfurt+FRA",
+      "lat": 50.0379,
+      "lng": 8.5622
+    },
+    {
+      "id": "zrh-ankunft",
+      "kind": "flight",
+      "date": "Sa 5. Juni 2027 · 12:25",
+      "title": "Zürich (ZRH)",
+      "text": "Ankunft.",
+      "code": "ZRH",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Flughafen+Z%C3%BCrich+ZRH",
+      "lat": 47.4647,
+      "lng": 8.5492
+    }
+  ]
+}
