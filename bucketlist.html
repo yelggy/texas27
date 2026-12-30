@@ -25,9 +25,39 @@
 </nav>
 <main class="wrap">
   <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  <div class="add-bar"><button type="button" class="add-btn" id="add-open">+ Eintrag</button></div>
   <div id="content"><p class="status">Wird geladen …</p></div>
 </main>
 <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+<dialog class="detail" id="add-dialog" aria-labelledby="add-title">
+  <div class="detail-card">
+    <button type="button" class="close" id="add-close" aria-label="Schliessen">×</button>
+    <div class="body">
+      <form id="pw-form" class="add-form">
+        <h2 id="add-title">Eintrag hinzufügen</h2>
+        <label>Passwort<input type="password" id="pw" inputmode="numeric" autocomplete="off"></label>
+        <p class="form-error" id="pw-error" hidden>Falsches Passwort.</p>
+        <button type="submit" class="btn">Weiter</button>
+      </form>
+      <form id="entry-form" class="add-form" hidden>
+        <h2>Neuer Bucketlist-Eintrag</h2>
+        <label>Name<input type="text" id="f-name" required maxlength="120"></label>
+        <label>Kategorie<select id="f-cat"></select></label>
+        <label id="f-cat-other-wrap" hidden>Eigene Kategorie<input type="text" id="f-cat-other" maxlength="40"></label>
+        <label>Notiz<textarea id="f-note" rows="4" maxlength="800"></textarea></label>
+        <label>Ort/Adresse (optional)<input type="text" id="f-address" maxlength="200"></label>
+        <div class="form-row">
+          <label>Breitengrad (optional)<input type="text" id="f-lat" inputmode="decimal" placeholder="z. B. 29.7604"></label>
+          <label>Längengrad (optional)<input type="text" id="f-lng" inputmode="decimal" placeholder="z. B. -95.3698"></label>
+        </div>
+        <p class="form-error" id="entry-error" hidden></p>
+        <button type="submit" class="btn">Auf GitHub vorbereiten</button>
+        <p class="form-hint">Du musst bei GitHub als yelggy eingeloggt sein. Nach dem Commit erscheint der Eintrag nach ein paar Minuten.</p>
+        <p class="form-hint" id="entry-link" hidden>Falls sich kein neuer Tab geöffnet hat: <a id="entry-url" target="_blank" rel="noopener">GitHub-Seite öffnen</a></p>
+      </form>
+    </div>
+  </div>
+</dialog>
 <script>
 (function () {
   var API = "https://api.github.com/repos/yelggy/texas27/contents/bucket";
@@ -202,6 +232,107 @@
     dialog.showModal();
   }
   dialog.addEventListener("click", function (ev) { if (ev.target === dialog) dialog.close(); });
+
+  // Eintrag hinzufügen (öffnet die vorausgefüllte GitHub-Seite für eine neue Datei)
+  var REPO_NEW = "https://github.com/yelggy/texas27/new/main/bucket";
+  var PASSWORD = "6373";
+  var BASE_CATS = ["Raumfahrt", "Natur & Wandern", "Stadt", "Strand", "Erlebnis"];
+  var addDialog = document.getElementById("add-dialog");
+  var pwForm = document.getElementById("pw-form");
+  var entryForm = document.getElementById("entry-form");
+
+  function unlocked() {
+    try { return sessionStorage.getItem("texas27-add") === "1"; } catch (e) { return false; }
+  }
+  function fillCategories() {
+    var sel = document.getElementById("f-cat");
+    var prev = sel.value;
+    sel.innerHTML = "";
+    var cats = BASE_CATS.slice();
+    entries.forEach(function (e) { if (e.category && cats.indexOf(e.category) === -1) cats.push(e.category); });
+    cats.concat(["Andere"]).forEach(function (c) {
+      var o = document.createElement("option");
+      o.value = c;
+      o.textContent = c;
+      sel.appendChild(o);
+    });
+    if (prev) sel.value = prev;
+  }
+  function showStep() {
+    var open = unlocked();
+    pwForm.hidden = open;
+    entryForm.hidden = !open;
+    if (open) fillCategories();
+  }
+  document.getElementById("add-open").addEventListener("click", function () {
+    showStep();
+    addDialog.showModal();
+    if (!unlocked()) document.getElementById("pw").focus();
+  });
+  document.getElementById("add-close").addEventListener("click", function () { addDialog.close(); });
+  addDialog.addEventListener("click", function (ev) { if (ev.target === addDialog) addDialog.close(); });
+  pwForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var pw = document.getElementById("pw");
+    if (pw.value.trim() === PASSWORD) {
+      try { sessionStorage.setItem("texas27-add", "1"); } catch (e) {}
+      document.getElementById("pw-error").hidden = true;
+      pw.value = "";
+      showStep();
+    } else {
+      document.getElementById("pw-error").hidden = false;
+    }
+  });
+  document.getElementById("f-cat").addEventListener("change", function () {
+    document.getElementById("f-cat-other-wrap").hidden = this.value !== "Andere";
+  });
+
+  function slugify(s) {
+    return String(s).toLowerCase()
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "eintrag";
+  }
+  function parseCoord(v, max) {
+    v = String(v || "").trim().replace(",", ".");
+    if (!v) return null;
+    var n = Number(v);
+    if (!isFinite(n) || Math.abs(n) > max) return NaN;
+    return Math.round(n * 1e6) / 1e6;
+  }
+  function buildEntry() {
+    var name = document.getElementById("f-name").value.trim();
+    if (!name) return { error: "Bitte einen Namen eingeben." };
+    var cat = document.getElementById("f-cat").value;
+    if (cat === "Andere") cat = document.getElementById("f-cat-other").value.trim() || "Andere";
+    var address = document.getElementById("f-address").value.trim();
+    var lat = parseCoord(document.getElementById("f-lat").value, 90);
+    var lng = parseCoord(document.getElementById("f-lng").value, 180);
+    if (lat !== null && lng !== null && (isNaN(lat) || isNaN(lng))) return { error: "Koordinaten bitte als Dezimalzahl eingeben." };
+    if ((lat === null) !== (lng === null)) return { error: "Bitte beide Koordinaten angeben oder beide leer lassen." };
+    var query = address ? name + ", " + address : name;
+    var entry = { name: name, category: cat };
+    var note = document.getElementById("f-note").value.trim();
+    if (note) entry.note = note;
+    entry.maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    if (lat !== null) { entry.lat = lat; entry.lng = lng; }
+    var json = JSON.stringify(entry, null, 2) + "\n";
+    var filename = slugify(name) + ".json";
+    var url = REPO_NEW + "?filename=" + encodeURIComponent(filename) + "&value=" + encodeURIComponent(json);
+    return { entry: entry, filename: filename, url: url };
+  }
+  window.texas27BuildEntry = buildEntry;
+  entryForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var res = buildEntry();
+    var err = document.getElementById("entry-error");
+    if (res.error) { err.textContent = res.error; err.hidden = false; return; }
+    err.hidden = true;
+    var a = document.getElementById("entry-url");
+    a.href = res.url;
+    document.getElementById("entry-link").hidden = false;
+    window.open(res.url, "_blank", "noopener");
+  });
 
   fromApi()
     .catch(function () { return fromIndex(); })

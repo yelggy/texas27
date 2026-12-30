@@ -118,3 +118,56 @@ body.map-page main { padding: 0; flex: 1 1 auto; min-height: 0; display: flex; }
   .grid { grid-template-columns: 1fr 1fr; }
   .card { padding: 18px 20px 16px; }
 }
+
+/* Routenvorschlag */
+.proposal { margin-top: 36px; }
+.proposal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.proposal-head .section-title { margin: 0; }
+.badge.vorschlag { background: var(--accent); color: #1d1a17; }
+.proposal-note, .proposal-foot { color: var(--text-dim); font-size: 14px; margin: 0 0 14px; }
+.proposal-foot { margin: 14px 0 0; }
+.proposal-foot a { color: var(--accent); font-weight: 600; }
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plan-stop { display: flex; gap: 12px; background: var(--cream); color: var(--ink); border-radius: 14px; padding: 12px 14px; }
+.plan-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #c2410c; color: #fff; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+.plan-body { flex: 1; min-width: 0; }
+.plan-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.plan-top h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 19px; }
+.plan-nights { flex: none; font-size: 13px; font-weight: 700; color: var(--aufenthalt); }
+.plan p { margin: 2px 0 0; font-size: 14px; }
+.plan-dates { color: var(--muted); font-weight: 600; }
+.plan-drive { color: #3d352d; }
+.plan-ideas { color: #3d352d; }
+
+/* Eintrag hinzufügen */
+.add-bar { display: flex; justify-content: flex-end; margin: -6px 0 12px; }
+.add-btn { border: 1px solid var(--line); background: transparent; color: var(--text-dim); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.add-btn:hover { color: var(--text); border-color: var(--text-dim); }
+.add-form h2 { margin: 0 0 12px; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 24px; }
+.add-form label { display: block; font-size: 14px; font-weight: 600; color: #3d352d; margin: 0 0 10px; }
+.add-form input, .add-form select, .add-form textarea { display: block; width: 100%; margin-top: 4px; font: inherit; font-weight: 400; padding: 9px 11px; border-radius: 10px; border: 1px solid #cdbfa9; background: #fff; color: var(--ink); }
+.add-form textarea { resize: vertical; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-error { color: #b3261e; font-size: 14px; margin: 0 0 10px; }
+.form-hint { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.form-hint a { font-weight: 600; text-decoration: underline; }
+.add-form .btn { cursor: pointer; font: inherit; font-weight: 600; font-size: 14px; }
+
+/* Karte: Routenvorschlag */
+.wp { display: flex; align-items: center; gap: 4px; cursor: pointer; transform: translate(-9px, 0); }
+.wp-num { flex: none; width: 18px; height: 18px; border-radius: 50%; background: #c2410c; color: #fff; border: 2px solid #fff; font: 700 11px/14px "DM Sans", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.wp-label { background: rgba(255,247,237,.95); color: #7c2d12; font: 700 11px/1.2 "DM Sans", system-ui, sans-serif; padding: 2px 6px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.legend { position: absolute; left: 10px; bottom: 24px; z-index: 5; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.94); color: #1d1a17; font: 600 12px/1 "DM Sans", system-ui, sans-serif; padding: 7px 10px; border-radius: 999px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.legend-line { width: 26px; height: 0; border-top: 3px dashed #c2410c; }
+.wp { position: relative; transform: none; display: block; width: 20px; height: 20px; }
+.wp .wp-num { position: absolute; left: 0; top: 0; width: 20px; height: 20px; }
+.wp .wp-label { position: absolute; }
+.wp-right .wp-label { left: 24px; top: 2px; }
+.wp-left .wp-label { right: 24px; top: 2px; }
+.wp-above .wp-label { bottom: 23px; left: 50%; transform: translateX(-50%); }
+.wp-below .wp-label { top: 23px; left: 50%; transform: translateX(-50%); }
+.pin.bucket .pin-label { display: none; }
+.pin.airport .pin-label { display: none; }
+@media (max-width: 679px) {
+  .wp .wp-label { display: none; }
+}

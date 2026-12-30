@@ -1,0 +1,9 @@
+{
+  "name": "Kennedy Space Center Visitor Complex",
+  "category": "Raumfahrt",
+  "note": "Besucherzentrum auf Merritt Island mit dem Space Shuttle Atlantis, der Saturn V und Bustouren zu den Startrampen. Starship: Im Dezember 2026 stand der erste Booster für Tests auf LC-39A, ein erster Start von Florida ist frühestens für Anfang 2027 geplant, aber nicht bestätigt. Ob während eures Besuchs ein Start stattfindet, wird erst kurz vorher bekannt; Termine auf nextspaceflight.com oder spacex.com prüfen.",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Kennedy+Space+Center+Visitor+Complex",
+  "lat": 28.5243,
+  "lng": -80.6819,
+  "from": "Wunsch"
+}

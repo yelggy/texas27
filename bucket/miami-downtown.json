@@ -1,0 +1,9 @@
+{
+  "name": "Miami Downtown",
+  "category": "Stadt",
+  "note": "Downtown mit Bayfront Park an der Biscayne Bay und dem Hochhausviertel Brickell. Ein paar Minuten nördlich liegen die Wynwood Walls mit riesigen Street-Art-Wandbildern.",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Bayfront+Park+Miami",
+  "lat": 25.7754,
+  "lng": -80.1862,
+  "from": "Wunsch"
+}

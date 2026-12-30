@@ -1,0 +1,9 @@
+{
+  "name": "Miami Beach",
+  "category": "Strand",
+  "note": "South Beach mit Ocean Drive, dem Art-déco-Viertel und breitem Sandstrand. Gut für den ersten Tag nach der Ankunft, abends wird es auf der Ocean Drive lebendig.",
+  "maps": "https://www.google.com/maps/search/?api=1&query=South+Beach+Ocean+Drive+Miami+Beach",
+  "lat": 25.7819,
+  "lng": -80.1363,
+  "from": "Wunsch"
+}

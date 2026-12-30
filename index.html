@@ -25,6 +25,15 @@
 </nav>
 <main class="wrap">
   <ol class="timeline" id="timeline"></ol>
+  <section class="proposal" id="proposal" hidden>
+    <div class="proposal-head">
+      <h2 class="section-title">Routenvorschlag</h2>
+      <span class="badge vorschlag">Vorschlag</span>
+    </div>
+    <p class="proposal-note" id="proposal-note"></p>
+    <ol class="plan" id="plan"></ol>
+    <p class="proposal-foot">Fahrzeiten sind ungefähre Schätzungen ohne Pausen. Nichts davon ist gebucht. <a href="karte.html">Auf der Karte ansehen</a></p>
+  </section>
   <noscript><p class="status">Bitte JavaScript aktivieren.</p></noscript>
 </main>
 <script>
@@ -68,6 +77,32 @@
     .catch(function () {
       list.appendChild(el("li", "status", "Die Route konnte nicht geladen werden."));
     });
+
+  fetch("route.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (route) {
+      var plan = document.getElementById("plan");
+      document.getElementById("proposal-note").textContent = (route.note || "") + " Die Daten sind ein Vorschlag für die Aufteilung der 20 Nächte.";
+      (route.waypoints || []).forEach(function (w) {
+        var li = el("li", "plan-stop");
+        li.appendChild(el("span", "plan-n", String(w.n)));
+        var body = el("div", "plan-body");
+        var top = el("div", "plan-top");
+        top.appendChild(el("h3", "", w.name));
+        if (w.nights) top.appendChild(el("span", "plan-nights", w.nights + (w.nights === 1 ? " Nacht" : " Nächte")));
+        body.appendChild(top);
+        if (w.dates) body.appendChild(el("p", "plan-dates", w.dates));
+        var bits = [];
+        if (w.arrive) bits.push(w.arrive);
+        if (w.drive) bits.push("Fahrt " + w.drive);
+        if (bits.length) body.appendChild(el("p", "plan-drive", bits.join(" · ")));
+        if (w.ideas) body.appendChild(el("p", "plan-ideas", w.ideas));
+        li.appendChild(body);
+        plan.appendChild(li);
+      });
+      document.getElementById("proposal").hidden = false;
+    })
+    .catch(function () {});
 })();
 </script>
 </body>

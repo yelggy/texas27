@@ -1,0 +1,151 @@
+{
+  "label": "Vorschlag",
+  "note": "Vorschlag, nichts davon ist gebucht. Gerade Linien zwischen den Stopps, nicht der genaue Strassenverlauf.",
+  "waypoints": [
+    {
+      "n": 1,
+      "name": "Miami",
+      "lat": 25.7617,
+      "lng": -80.1918,
+      "dates": "Sa 15. – Di 18. Mai",
+      "nights": 3,
+      "arrive": "Ankunft LX 64 um 17:25",
+      "drive": null,
+      "ideas": "Miami Beach, Miami Downtown, Wynwood Walls, Biscayne National Park",
+      "short": "Miami",
+      "label": "right"
+    },
+    {
+      "n": 2,
+      "name": "Everglades",
+      "lat": 25.7569,
+      "lng": -80.7654,
+      "dates": "Di 18. – Mi 19. Mai",
+      "nights": 1,
+      "drive": "von Miami ca. 1 Std.",
+      "ideas": "Shark Valley, Anhinga Trail",
+      "short": "Everglades",
+      "label": "below"
+    },
+    {
+      "n": 3,
+      "name": "Florida Keys & Key West",
+      "lat": 24.5557,
+      "lng": -81.7826,
+      "dates": "Mi 19. – Fr 21. Mai",
+      "nights": 2,
+      "drive": "von den Everglades ca. 4 Std.",
+      "ideas": "Seven Mile Bridge, Key West, Tagesausflug Dry Tortugas",
+      "short": "Key West",
+      "label": "below"
+    },
+    {
+      "n": 4,
+      "name": "Kennedy Space Center",
+      "lat": 28.5243,
+      "lng": -80.6819,
+      "dates": "Fr 21. – So 23. Mai",
+      "nights": 2,
+      "drive": "von Key West ca. 7–8 Std., langer Fahrtag",
+      "ideas": "Kennedy Space Center Visitor Complex, Starship-Start nur falls terminlich passend",
+      "short": "Kennedy Space Center",
+      "label": "right"
+    },
+    {
+      "n": 5,
+      "name": "Gulf Islands (Pensacola)",
+      "lat": 30.327,
+      "lng": -87.2907,
+      "dates": "So 23. – Mo 24. Mai",
+      "nights": 1,
+      "drive": "vom Kennedy Space Center ca. 8–9 Std., langer Fahrtag",
+      "ideas": "Gulf Islands National Seashore, Fort Pickens",
+      "short": "Gulf Islands",
+      "label": "above"
+    },
+    {
+      "n": 6,
+      "name": "New Orleans",
+      "lat": 29.9586,
+      "lng": -90.065,
+      "dates": "Mo 24. – Mi 26. Mai",
+      "nights": 2,
+      "drive": "von Pensacola ca. 3–4 Std.",
+      "ideas": "French Quarter",
+      "short": "New Orleans",
+      "label": "above"
+    },
+    {
+      "n": 7,
+      "name": "Houston",
+      "lat": 29.7604,
+      "lng": -95.3698,
+      "dates": "Mi 26. – Fr 28. Mai",
+      "nights": 2,
+      "drive": "von New Orleans ca. 5–6 Std.",
+      "ideas": "Space Center Houston",
+      "short": "Houston",
+      "label": "above"
+    },
+    {
+      "n": 8,
+      "name": "Padre Island",
+      "lat": 27.4244,
+      "lng": -97.299,
+      "dates": "Fr 28. – Sa 29. Mai",
+      "nights": 1,
+      "drive": "von Houston ca. 4–5 Std.",
+      "ideas": "Padre Island National Seashore",
+      "short": "Padre Island",
+      "label": "right"
+    },
+    {
+      "n": 9,
+      "name": "South Padre Island & Starbase",
+      "lat": 26.0714,
+      "lng": -97.1587,
+      "dates": "Sa 29. – Mo 31. Mai",
+      "nights": 2,
+      "drive": "von Padre Island ca. 3 Std.",
+      "ideas": "Starbase und Boca Chica, Strand",
+      "short": "Starbase",
+      "label": "right"
+    },
+    {
+      "n": 10,
+      "name": "San Antonio",
+      "lat": 29.4241,
+      "lng": -98.4936,
+      "dates": "Mo 31. Mai – Mi 2. Juni",
+      "nights": 2,
+      "drive": "von South Padre Island ca. 4.5–5.5 Std.",
+      "ideas": "River Walk, The Alamo",
+      "short": "San Antonio",
+      "label": "right"
+    },
+    {
+      "n": 11,
+      "name": "Austin & Hill Country",
+      "lat": 30.2672,
+      "lng": -97.7431,
+      "dates": "Mi 2. – Fr 4. Juni",
+      "nights": 2,
+      "drive": "von San Antonio ca. 1.5 Std.",
+      "ideas": "Cybercab, Congress Avenue Bridge, Barton Springs, Enchanted Rock oder Hamilton Pool als Tagesausflug",
+      "short": "Austin",
+      "label": "above"
+    },
+    {
+      "n": 12,
+      "name": "Austin (AUS)",
+      "lat": 30.1945,
+      "lng": -97.6699,
+      "dates": "Fr 4. Juni · 16:05",
+      "nights": 0,
+      "drive": null,
+      "ideas": "Abflug LH 469 nach Frankfurt",
+      "short": "AUS Abflug",
+      "label": "right"
+    }
+  ]
+}

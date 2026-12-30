@@ -114,6 +114,62 @@
       }));
     });
   }
+  // Vorgeschlagene Roadtrip-Route (gerade Linien zwischen den Stopps)
+  var routeReady = false;
+  map.on("load", function () { routeReady = true; drawRoute(); });
+  var routeData = null;
+  fetch("route.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { routeData = d; drawRoute(); fitRoute(); })
+    .catch(function () {});
+  var routeDrawn = false;
+  function drawRoute() {
+    if (!routeReady || !routeData || routeDrawn) return;
+    routeDrawn = true;
+    var wps = (routeData.waypoints || []).filter(function (w) { return typeof w.lat === "number" && typeof w.lng === "number"; });
+    map.addSource("route", {
+      type: "geojson",
+      data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: wps.map(function (w) { return [w.lng, w.lat]; }) } }
+    });
+    map.addLayer({
+      id: "route-line",
+      type: "line",
+      source: "route",
+      layout: { "line-join": "round", "line-cap": "round" },
+      paint: { "line-color": "#c2410c", "line-width": 3.5, "line-dasharray": [2, 1.6], "line-opacity": 0.9 }
+    });
+    wps.forEach(function (w) {
+      var node = document.createElement("div");
+      node.className = "wp wp-" + (w.label || "right");
+      node.title = w.n + " · " + w.name;
+      var num = document.createElement("span");
+      num.className = "wp-num";
+      num.textContent = String(w.n);
+      var lab = document.createElement("span");
+      lab.className = "wp-label";
+      lab.textContent = w.short || w.name;
+      node.appendChild(num);
+      node.appendChild(lab);
+      var html = "<h3>" + esc(w.n + " · " + w.name) + "</h3><p>Vorschlag" + (w.dates ? " · " + esc(w.dates) : "") + (w.nights ? " · " + w.nights + (w.nights === 1 ? " Nacht" : " Nächte") : "") + "</p>";
+      if (w.drive) html += "<p>Fahrt " + esc(w.drive) + "</p>";
+      if (w.ideas) html += "<p>" + esc(w.ideas) + "</p>";
+      var popup = new maplibregl.Popup({ offset: 12, maxWidth: "260px" }).setHTML(html);
+      new maplibregl.Marker({ element: node, anchor: "center" }).setLngLat([w.lng, w.lat]).setPopup(popup).addTo(map);
+    });
+    var legend = document.createElement("div");
+    legend.className = "legend";
+    legend.innerHTML = '<span class="legend-line"></span><span>Vorschlag Roadtrip</span>';
+    document.getElementById("map").appendChild(legend);
+  }
+  function fitRoute() {
+    if (!routeData) return;
+    var wps = routeData.waypoints || [];
+    if (!wps.length) return;
+    var b = new maplibregl.LngLatBounds();
+    wps.forEach(function (w) { b.extend([w.lng, w.lat]); });
+    map.fitBounds(b, { padding: window.innerWidth < 680 ? { top: 50, bottom: 70, left: 40, right: 70 } : { top: 60, bottom: 60, left: 90, right: 150 }, duration: 0, maxZoom: 7 });
+  }
+
   fromApi().catch(function () { return fromIndex(); }).then(function (items) {
     var entries = [];
     items.forEach(function (it) {
