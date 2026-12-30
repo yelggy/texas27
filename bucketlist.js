@@ -174,7 +174,7 @@
 
   // Eintrag hinzufügen (öffnet die vorausgefüllte GitHub-Seite für eine neue Datei)
   var REPO_NEW = "https://github.com/yelggy/texas27/new/main/bucket";
-  var PASSWORD = "[REDACTED]";
+  var PASSWORD = "6373";
   var BASE_CATS = ["Raumfahrt", "Natur & Wandern", "Stadt", "Strand", "Erlebnis"];
   var addDialog = document.getElementById("add-dialog");
   var pwForm = document.getElementById("pw-form");
